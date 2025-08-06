@@ -9,9 +9,10 @@ export const generatetokenandsaveincookie=async(id,res)=>{
   // setting token in cookies
   res.cookie("jwt",token,{
     httpOnly:true,
-    secure:false,
-    sameSite:"lax",
-    path:"/"
+    secure:true,
+    sameSite:"none",
+    path:"/",
+    maxAge: 2 * 60 * 60 * 1000,
   })
    return token;
 }
